@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support - Retro Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo gradient-text">RETRO GAMES</div>
+  <nav>
+    <a class="gradient-text active" href="support.html">Support</a>
+    <div class="dropdown">
+      <button class="dropbtn">Games</button>
+      <div class="dropdown-content">
+        <a href="games.html">Explore</a>
+      </div>
+    </div>
+    <a class="gradient-text" href="index.html">Home</a>
+    <input class="search" type="text" placeholder="Search..." />
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1 class="gradient-text">Support</h1>
+    <p class="subtext gradient-text">Need help or have questions? We're here for you!</p>
+  </section>
+
+  <section class="support-video-section">
+    <h2 class="gradient-text">Which console suits you?</h2>
+    <p class="support-video-desc">Watch this quick video to find out which console is the most suitable for you!.</p>
+    <div class="support-video-box">
+      <video controls>
+        <source src="support.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2 class="gradient-text">Contact &amp; Help</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-button">How do I download a game?</button>
+        <div class="accordion-content">
+          <p>Simply click on the game in the Games section and follow the download instructions provided.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button">Is it safe to play online?</button>
+        <div class="accordion-content">
+          <p>Yes, all games are hosted securely on our servers and are safe to play online.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-button">How can I contact support?</button>
+        <div class="accordion-content">
+          <p>You can email us at <a href="mailto:support@retrogames.com" class="gradient-text">support@retrogames.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-form-section">
+    <h2 class="gradient-text">Send Us a Message</h2>
+    <p class="contact-form-desc">Fill in the form below and we'll get back to you as soon as possible.</p>
+
+    <form class="contact-form" id="contactForm" novalidate>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <div class="input-wrapper">
+            <span class="input-icon">&#128100;</span>
+            <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name" />
+          </div>
+          <span class="field-error" id="nameError">Please enter your name.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">&#9993;</span>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+          </div>
+          <span class="field-error" id="emailError">Please enter a valid email.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <div class="input-wrapper">
+          <span class="input-icon">&#128203;</span>
+          <select id="subject" name="subject" required>
+            <option value="" disabled selected>Select a topic...</option>
+            <option value="download">Game Download Issue</option>
+            <option value="account">Account Help</option>
+            <option value="bug">Report a Bug</option>
+            <option value="feedback">General Feedback</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <span class="field-error" id="subjectError">Please select a topic.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <div class="input-wrapper textarea-wrapper">
+          <textarea id="message" name="message" rows="6" placeholder="Describe your issue or question in detail..." required></textarea>
+        </div>
+        <div class="char-count"><span id="charCount">0</span> / 500</div>
+        <span class="field-error" id="messageError">Please enter a message (10-500 characters).</span>
+      </div>
+
+      <button type="submit" class="form-submit-btn" id="submitBtn">
+        <span class="btn-text">Send Message</span>
+        <span class="btn-arrow">&#8594;</span>
+      </button>
+
+      <div class="form-success" id="formSuccess" aria-live="polite">
+        &#10003; Message sent! We'll be in touch within 24 hours.
+      </div>
+
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a class="gradient-text active" href="index.html">Privacy policy</a>
+    <a class="gradient-text" href="games.html">Terms of service</a>
+    <a class="gradient-text" href="support.html">Contact Us</a>
+  </div>
+</footer>
+
+<div id="accessibility-widget" aria-label="Accessibility Options" role="region">
+  <button id="toggle-contrast" aria-pressed="false">High Contrast</button>
+  <button id="increase-font" aria-label="Increase font size">A+</button>
+  <button id="decrease-font" aria-label="Decrease font size">A-</button>
+  <button id="zoom-in" aria-label="Zoom in">&#128269;+</button>
+  <button id="zoom-out" aria-label="Zoom out">&#128269;&#8722;</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  const messageInput = document.getElementById("message");
+  const charCount = document.getElementById("charCount");
+  if (messageInput && charCount) {
+    messageInput.addEventListener("input", () => {
+      const len = messageInput.value.length;
+      charCount.textContent = len;
+      charCount.style.color = len > 500 ? "#ff4444" : len > 400 ? "#ffaa00" : "#888";
+    });
+  }
+
+  const contactForm = document.getElementById("contactForm");
+  const formSuccess = document.getElementById("formSuccess");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const subject = document.getElementById("subject");
+      const message = document.getElementById("message");
+
+      document.querySelectorAll(".field-error").forEach(el => el.classList.remove("visible"));
+      document.querySelectorAll(".input-wrapper").forEach(el => el.classList.remove("error"));
+
+      if (!name.value.trim()) {
+        document.getElementById("nameError").classList.add("visible");
+        name.closest(".input-wrapper").classList.add("error");
+        valid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        document.getElementById("emailError").classList.add("visible");
+        email.closest(".input-wrapper").classList.add("error");
+        valid = false;
+      }
+
+      if (!subject.value) {
+        document.getElementById("subjectError").classList.add("visible");
+        subject.closest(".input-wrapper").classList.add("error");
+        valid = false;
+      }
+
+      const msgLen = message.value.trim().length;
+      if (msgLen < 10 || msgLen > 500) {
+        document.getElementById("messageError").classList.add("visible");
+        valid = false;
+      }
+
+      if (valid) {
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.querySelector(".btn-text").textContent = "Sending...";
+        setTimeout(() => {
+          contactForm.reset();
+          charCount.textContent = "0";
+          formSuccess.classList.add("visible");
+          btn.disabled = false;
+          btn.querySelector(".btn-text").textContent = "Send Message";
+          setTimeout(() => formSuccess.classList.remove("visible"), 5000);
+        }, 800);
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
